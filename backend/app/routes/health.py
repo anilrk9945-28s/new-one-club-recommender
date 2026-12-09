@@ -33,8 +33,8 @@ def health_check():
 
     status_code = 200 if db_ok else 503
     payload = {
-        "status": "healthy" if db_ok else "degraded",
-        "backend": "ok",
+        "status": "ok" if db_ok else "degraded",
+        "backend": "connected",
         "database": "connected" if db_ok else "disconnected",
         "database_configured": db_configured,
         "timestamp": datetime.now(timezone.utc).isoformat(),

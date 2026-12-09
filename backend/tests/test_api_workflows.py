@@ -16,7 +16,8 @@ def test_health_check(client):
     res = client.get("/api/health")
     assert res.status_code == 200
     data = res.get_json()
-    assert data["backend"] == "ok"
+    assert data["status"] == "ok"
+    assert data["backend"] == "connected"
     assert data["database"] == "connected"
 
 

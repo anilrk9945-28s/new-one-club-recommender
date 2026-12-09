@@ -26,6 +26,12 @@ def create_app(config_class=Config) -> Flask:
     migrate.init_app(app, db)
     jwt.init_app(app)
 
+    if app.config.get("ENV") == "production" and not app.config.get("TESTING"):
+        if "dev-only-change" in (app.config.get("SECRET_KEY") or ""):
+            app.logger.warning("SECRET_KEY is using the development default; set SECRET_KEY in environment variables.")
+        if "dev-only-change" in (app.config.get("JWT_SECRET_KEY") or ""):
+            app.logger.warning("JWT_SECRET_KEY is using the development default; set JWT_SECRET_KEY in environment variables.")
+
     origins: list = list(app.config.get("CORS_ORIGINS", []))
     if app.config.get("ALLOW_VERCEL_PREVIEWS", True):
         origins.append(re.compile(r"^https://.*\.vercel\.app$"))
